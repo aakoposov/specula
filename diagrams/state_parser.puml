@@ -1,0 +1,47 @@
+@startuml state_parser
+' UML State Machine diagram — состояния подсистемы парсинга
+' Параграф 3.1 «Подсистема парсинга маркетплейса»
+
+title Диаграмма состояний подсистемы парсинга Specula
+
+skinparam shadowing false
+skinparam state {
+    BackgroundColor #EEF4FF
+    BorderColor #3B82F6
+}
+
+[*] --> Idle
+
+Idle : готов принимать\nзапросы
+Idle --> Launching : parse(query)
+
+Launching : запуск headless\nChromium, context,\nSTEALTH-скрипт
+Launching --> Navigating : браузер открыт
+
+Navigating : переход на URL\nпоиска или главную
+Navigating --> Searching : DOM загружен
+Navigating --> ErrorDumped : timeout / network error
+
+Searching : ввод запроса\n(htype + Enter)\nили прямой URL
+Searching --> WaitingCards : networkidle
+Searching --> AntibotDetected : маркеры антибота
+
+WaitingCards : ожидание\nселекторов карточек
+WaitingCards --> ExtractingCards : wait_for_any ok
+WaitingCards --> AntibotDetected : повторная\nпроверка
+WaitingCards --> ErrorDumped : карточки\nне загрузились
+
+ExtractingCards : итерация по\nкарточкам и извлечение\nCompetitorProduct
+ExtractingCards --> Done : собраны\nmax_products
+
+AntibotDetected : сохранить screenshot\nи HTML, бросить\nAntibotBlocked
+AntibotDetected --> Idle : finally: browser.close()
+
+ErrorDumped : сохранить debug\nи бросить RuntimeError
+ErrorDumped --> Idle : finally: browser.close()
+
+Done : вернуть\nlist[CompetitorProduct]
+Done --> Idle : finally: browser.close()
+
+Idle --> [*]
+@enduml

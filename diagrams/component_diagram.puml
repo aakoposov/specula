@@ -1,0 +1,97 @@
+@startuml component_diagram
+' UML Component diagram — архитектура веб-платформы Specula
+' Параграф 2.3 «Архитектура системы»
+
+title Компонентная архитектура веб-платформы Specula
+
+skinparam shadowing false
+skinparam componentStyle uml2
+skinparam component {
+    BackgroundColor #F8FAFC
+    BorderColor #3B82F6
+}
+skinparam database {
+    BackgroundColor #FFF7ED
+    BorderColor #F59E0B
+}
+skinparam cloud {
+    BackgroundColor #F0FDF4
+    BorderColor #16A34A
+}
+
+package "Клиент (браузер)" {
+    [Landing / Auth] as uiLand
+    [PricePrediction] as uiPP
+    [MyProducts]      as uiMP
+    [Alerts]          as uiAL
+    [Reports (PDF)]   as uiR
+    [Axios HTTP client] as uiHttp
+    uiLand -down-> uiHttp
+    uiPP   -down-> uiHttp
+    uiMP   -down-> uiHttp
+    uiAL   -down-> uiHttp
+    uiR    -down-> uiHttp
+}
+
+node "FastAPI Gateway (Uvicorn)" {
+    [AuthRouter]        as rAuth
+    [CompetitorsRouter] as rComp
+    [PriceRouter]       as rPrice
+    [ProductsRouter]    as rProd
+    [ReportsRouter]     as rRep
+    [CORS-middleware]   as mCors
+}
+
+package "Сервисный слой" {
+    [AuthService\n(JWT + bcrypt)] as sAuth
+    [ParserManager]               as sParser
+    [AnalyticsService]            as sAn
+    [UnitEconomicsService]        as sUE
+    [MLService (Ridge)]           as sML
+    [RecommendationService]       as sReco
+    [ReportService (PDF)]         as sRep
+    [DemoDataService]             as sDemo
+}
+
+package "Парсеры" {
+    [WildberriesParser] as pWB
+    [YandexMarketParser] as pYM
+    [BaseMarketplaceParser] as pBase
+    pBase <|-- pWB
+    pBase <|-- pYM
+}
+
+database "users.json" as dbUsers
+database "saved_products\n(persisted JSON)" as dbSaved
+database "debug/\n(screenshots, HTML)" as dbDebug
+
+cloud "wildberries.ru" as extWB
+cloud "market.yandex.ru" as extYM
+
+uiHttp -down-> mCors : HTTPS / JSON
+mCors -down-> rAuth
+mCors -down-> rComp
+mCors -down-> rPrice
+mCors -down-> rProd
+mCors -down-> rRep
+
+rAuth  -down-> sAuth
+rComp  -down-> sParser
+rComp  -down-> sAn
+rPrice -down-> sReco
+rProd  -down-> sAuth
+rRep   -down-> sRep
+
+sReco -down-> sParser
+sReco -down-> sAn
+sReco -down-> sUE
+sReco -down-> sML
+sReco -down-> sDemo
+
+sParser -down-> pBase : делегирует
+sAuth  -right-> dbUsers
+sParser -right-> dbDebug : при ошибках
+sReco  -right-> dbSaved
+pWB -down-> extWB : Chromium + Playwright
+pYM -down-> extYM : Chromium + Playwright
+@enduml

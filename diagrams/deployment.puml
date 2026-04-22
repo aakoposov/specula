@@ -1,0 +1,53 @@
+@startuml deployment
+' UML Deployment diagram — развёртывание веб-платформы
+' Параграф 2.3 «Архитектура системы»
+
+title Диаграмма развёртывания веб-платформы Specula
+
+skinparam shadowing false
+skinparam node {
+    BackgroundColor #F8FAFC
+    BorderColor #3B82F6
+}
+
+node "Клиентский узел\n(ноутбук / смартфон селлера)" as nClient {
+    artifact "Браузер\n(Chrome / Safari / Firefox)" as art_browser
+    artifact "React SPA (Vite build)\nTypeScript + Tailwind" as art_spa
+    art_browser ..> art_spa
+}
+
+node "Сервер приложений\n(Ubuntu 22.04, 4 vCPU, 8 GB RAM)" as nApp {
+    artifact "Uvicorn (ASGI)" as art_uv
+    artifact "FastAPI (Python 3.11)" as art_api
+    artifact "scikit-learn 1.5\n(Ridge-модель)" as art_ml
+    artifact "Playwright 1.43" as art_pw
+    artifact "bcrypt + python-jose" as art_sec
+    art_uv --> art_api
+    art_api --> art_ml
+    art_api --> art_pw
+    art_api --> art_sec
+}
+
+node "Headless Chromium\n(процесс в рамках того же сервера)" as nChr {
+    artifact "Chromium" as art_chr
+    artifact "STEALTH-скрипт" as art_stealth
+    art_chr --> art_stealth
+}
+
+database "Файловая система" as nFS {
+    folder "users.json"      as art_users
+    folder "saved_products/" as art_saved
+    folder "debug/"          as art_debug
+}
+
+cloud "Интернет" as cloudNet {
+    [wildberries.ru]     as site_wb
+    [market.yandex.ru]   as site_ym
+}
+
+art_browser -right[#3B82F6]-> art_uv : HTTPS\n(JSON REST)
+art_pw      -right[#16A34A]-> art_chr : CDP
+art_chr     -right[#F59E0B]-> site_wb : HTTPS
+art_chr     -right[#F59E0B]-> site_ym : HTTPS
+art_api     -down[#7C3AED]->  nFS : fs I/O
+@enduml

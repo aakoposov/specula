@@ -1,0 +1,70 @@
+# ── OS / IDE ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Виртуальные окружения
+backend/venv/
+backend/.venv/
+venv/
+.venv/
+env/
+
+# ── Node / Vite ─────────────────────────────────────────────
+node_modules/
+dist/
+build/
+.vite/
+.next/
+*.local
+
+# ── Секреты и пользовательские данные ───────────────────────
+# Пользователи и пароли (bcrypt-хеши) — не должны попадать в git
+backend/users.json
+backend/saved_products/
+# .env-файлы с секретами (JWT, API-ключи)
+.env
+.env.local
+.env.*.local
+backend/.env
+# Примеры оставляем
+!backend/.env.example
+
+# ── Артефакты парсинга ──────────────────────────────────────
+# Debug-дампы из Playwright могут содержать сотни МБ HTML-скриншотов
+backend/debug/
+backend/app/debug/
+
+# Playwright
+.playwright/
+playwright-report/
+test-results/
+
+# ── Логи ────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Файлы диплома (большие бинарники) ───────────────────────
+# При желании раскомментируйте — если не хотите держать .docx в git
+# *.docx
+# *.pdf
+# Но PlantUML-исходники (.puml в diagrams/) держим обязательно
+
+# ── Разное ──────────────────────────────────────────────────
+*.tmp
+*.bak
+*.orig

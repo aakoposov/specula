@@ -1,0 +1,72 @@
+@startuml sequence_price
+' UML Sequence diagram — поток «Получить рекомендацию цены»
+' Параграф 3.5 «Алгоритм интегральной рекомендации»
+
+title Диаграмма последовательности: запрос рекомендации оптимальной цены
+
+skinparam shadowing false
+skinparam sequence {
+    ArrowColor #555555
+    LifeLineBorderColor #999999
+    ParticipantBorderColor #3B82F6
+    ParticipantBackgroundColor #EEF4FF
+}
+
+actor "Селлер" as user
+participant "React SPA\n(PricePrediction)" as ui
+participant "FastAPI\n/api/price/recommend" as api
+participant "Recommendation\nService" as reco
+participant "Parser\nManager" as pm
+participant "Playwright\n+ Chromium" as pw
+participant "Analytics\nService" as an
+participant "UnitEconomics\nService" as ue
+participant "MLModel\n(Ridge)" as ml
+
+user -> ui : Ввод товара, категории,\nсхемы, закупочной цены
+ui -> api : POST /api/price/recommend\n{query, economics}
+activate api
+
+api -> reco : recommend(query, params)
+activate reco
+
+reco -> pm : parse_marketplace(query)
+activate pm
+pm -> pw : launch headless\nChromium
+pw --> pm : список карточек
+pm --> reco : list[CompetitorProduct]
+deactivate pm
+
+alt Антибот-защита
+    pm --> reco : AntibotBlocked
+    reco -> reco : generate_demo_products()
+end
+
+reco -> an : build_competitors_response()
+activate an
+an --> reco : BasicStats, PriceSegment[],\ncompetitiveness_index
+deactivate an
+
+reco -> ue : calculate(economics)
+activate ue
+ue --> reco : EconomicsBreakdownOut
+deactivate ue
+
+reco -> ml : train_market_model(products)
+activate ml
+ml --> reco : Ridge-модель, R², MAE
+deactivate ml
+
+reco -> ml : predict_price(features)
+ml --> reco : ML-прогноз рыночной цены
+
+loop Поиск оптимума (50 точек на [Q1, Q3])
+    reco -> reco : score(price) =\n0.55·margin +\n0.35·demand −\n0.30·penalty
+end
+
+reco --> api : PriceRecommendResponse\n(3 сценария)
+deactivate reco
+
+api --> ui : JSON-ответ
+deactivate api
+ui --> user : Карточки «Эконом / Средний /\nПремиум» + детали\nи график
+@enduml

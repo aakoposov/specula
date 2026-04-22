@@ -1,0 +1,71 @@
+@startuml er_diagram
+' ER-диаграмма — логическая модель данных веб-платформы
+' Параграф 2.4 «Модели данных и интерфейсы»
+
+title Логическая модель данных Specula (ER)
+
+skinparam shadowing false
+skinparam entity {
+    BackgroundColor #F8FAFC
+    BorderColor #3B82F6
+}
+hide circle
+
+entity "User" as U {
+    * email : string <<PK>>
+    --
+    * password_hash : string
+    * created_at : datetime
+    last_login_at : datetime
+}
+
+entity "SavedProduct" as SP {
+    * id : uuid <<PK>>
+    --
+    * user_email : string <<FK>>
+    * query : string
+    * marketplace : enum<WB, YM>
+    * category : string
+    * purchase_cost : decimal
+    * recommended_price : decimal
+    * created_at : datetime
+    ml_r2 : float
+    ml_mae : float
+}
+
+entity "PriceAlert" as PA {
+    * id : uuid <<PK>>
+    --
+    * product_id : uuid <<FK>>
+    * target_price : decimal
+    * direction : enum<↑, ↓>
+    * is_active : boolean
+    triggered_at : datetime
+}
+
+entity "CompetitorSnapshot" as CS {
+    * id : uuid <<PK>>
+    --
+    * product_id : uuid <<FK>>
+    * captured_at : datetime
+    min_price : decimal
+    max_price : decimal
+    median_price : decimal
+    competitiveness_index : float
+    is_demo : boolean
+}
+
+entity "SearchHistory" as SH {
+    * id : uuid <<PK>>
+    --
+    * user_email : string <<FK>>
+    * query : string
+    * marketplace : enum<WB, YM>
+    * created_at : datetime
+}
+
+U ||--o{ SP : сохраняет
+U ||--o{ SH : выполняет
+SP ||--o{ PA : порождает
+SP ||--o{ CS : отслеживается
+@enduml
