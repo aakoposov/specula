@@ -1,11 +1,5 @@
 """
-Юнит-тесты на Pydantic-схемы (app/models/schemas.py).
-
-Проверяем:
-  * CompetitorProduct создаётся по минимальному набору полей;
-  * CompetitorsRequest падает на пустом query (min_length=1) и на чужом marketplace;
-  * RegisterRequest требует min_length email и password;
-  * UnitEconomics отдаёт значения по умолчанию для необязательных полей.
+Юнит-тесты на Pydantic-схемы
 """
 from __future__ import annotations
 

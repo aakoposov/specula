@@ -22,7 +22,6 @@ from .common import (
 class YandexMarketParser(BaseMarketplaceParser):
     name = "Яндекс Маркет"
     url = "https://market.yandex.ru"
-    # Прямой URL поиска ЯМ
     search_url_template = "https://market.yandex.ru/search?text={query}"
 
     selectors = ParserSelectors(

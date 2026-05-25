@@ -59,32 +59,32 @@ export function Products() {
   );
 
   return (
-    <div className="p-6 space-y-5">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-5">
       {/* Summary cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         {[
           { label: "Total Products", value: products.length, icon: Package, color: "#6366f1" },
           { label: "Underpriced", value: products.filter(p => p.ourPrice < p.optimalPrice).length, icon: TrendingUp, color: "#22c55e" },
           { label: "Overpriced", value: products.filter(p => p.ourPrice > p.optimalPrice).length, icon: TrendingDown, color: "#ef4444" },
           { label: "Avg Margin", value: `${(products.reduce((s, p) => s + p.margin, 0) / products.length).toFixed(1)}%`, icon: ArrowUpRight, color: "#f59e0b" },
         ].map((item) => (
-          <div key={item.label} className="rounded-2xl p-4 flex items-center gap-3" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}15` }}>
+          <div key={item.label} className="rounded-2xl p-3 md:p-4 flex items-center gap-2 md:gap-3" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+            <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}15` }}>
               <item.icon size={18} style={{ color: item.color }} />
             </div>
-            <div>
-              <div className="text-xl font-semibold text-slate-800">{item.value}</div>
-              <div className="text-xs text-slate-500">{item.label}</div>
+            <div className="min-w-0">
+              <div className="text-base md:text-xl font-semibold text-slate-800 truncate">{item.value}</div>
+              <div className="text-[11px] md:text-xs text-slate-500 truncate">{item.label}</div>
             </div>
           </div>
         ))}
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl p-4" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
-        <div className="flex flex-wrap gap-3 items-center">
-          <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 flex-1 min-w-48">
-            <Search size={14} className="text-slate-400" />
+      <div className="rounded-2xl p-3 md:p-4" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+        <div className="flex flex-col md:flex-row md:flex-wrap gap-3 md:items-center">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 flex-1 md:min-w-48">
+            <Search size={14} className="text-slate-400 flex-shrink-0" />
             <input
               placeholder="Search products or SKU..."
               value={search}
@@ -92,14 +92,14 @@ export function Products() {
               className="bg-transparent text-sm text-slate-700 outline-none w-full placeholder:text-slate-400"
             />
           </div>
-          <div className="flex items-center gap-2">
-            <Filter size={14} className="text-slate-400" />
-            <div className="flex gap-1.5 flex-wrap">
+          <div className="flex items-center gap-2 min-w-0">
+            <Filter size={14} className="text-slate-400 flex-shrink-0" />
+            <div className="flex gap-1.5 overflow-x-auto no-x-overflow -mx-1 px-1 md:flex-wrap md:overflow-visible md:mx-0 md:px-0">
               {categories.map((c) => (
                 <button
                   key={c}
                   onClick={() => setCategory(c)}
-                  className="px-3 py-1.5 rounded-lg text-xs transition-all"
+                  className="px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap flex-shrink-0 tap-target"
                   style={{
                     background: category === c ? "#6366f1" : "#f1f5f9",
                     color: category === c ? "#fff" : "#64748b",
@@ -110,11 +110,11 @@ export function Products() {
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-1 ml-auto border border-slate-200 rounded-lg overflow-hidden">
-            <button onClick={() => setView("table")} className="p-2 transition-all" style={{ background: view === "table" ? "#6366f1" : "#fff", color: view === "table" ? "#fff" : "#64748b" }}>
+          <div className="flex items-center gap-1 md:ml-auto border border-slate-200 rounded-lg overflow-hidden self-start md:self-auto">
+            <button onClick={() => setView("table")} className="p-2 transition-all tap-target" style={{ background: view === "table" ? "#6366f1" : "#fff", color: view === "table" ? "#fff" : "#64748b" }}>
               <List size={15} />
             </button>
-            <button onClick={() => setView("grid")} className="p-2 transition-all" style={{ background: view === "grid" ? "#6366f1" : "#fff", color: view === "grid" ? "#fff" : "#64748b" }}>
+            <button onClick={() => setView("grid")} className="p-2 transition-all tap-target" style={{ background: view === "grid" ? "#6366f1" : "#fff", color: view === "grid" ? "#fff" : "#64748b" }}>
               <Grid size={15} />
             </button>
           </div>

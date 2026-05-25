@@ -33,7 +33,6 @@ from ..models.schemas import PriceRecommendResponse
 logger = logging.getLogger(__name__)
 
 
-# ── Регистрация кириллического шрифта ──────────────────────────────────
 #
 # Порядок поиска:
 #   1) backend/fonts/DejaVuSans(-Bold).ttf — если уже скачан
@@ -130,8 +129,6 @@ FONT = _register_fonts()
 FONT_BOLD = "DejaVu-Bold" if FONT == "DejaVu" else FONT
 
 
-# ── Стили параграфов ────────────────────────────────────────────────────
-
 def _styles():
     styles = getSampleStyleSheet()
     base = ParagraphStyle(
@@ -177,8 +174,6 @@ def _styles():
     return {"base": base, "title": title, "subtitle": subtitle, "h2": h2, "small": small}
 
 
-# ── Построитель отчёта ─────────────────────────────────────────────────
-
 def generate_pdf(
     payload: PriceRecommendResponse,
     query: str,
@@ -198,7 +193,6 @@ def generate_pdf(
     s = _styles()
     story = []
 
-    # ── Заголовок ──
     story.append(Paragraph("Specula — отчёт по оптимальной цене", s["title"]))
     now = datetime.now().strftime("%d.%m.%Y %H:%M")
     meta = f"Товар: <b>{query}</b>"
@@ -217,7 +211,6 @@ def generate_pdf(
         ))
         story.append(Spacer(1, 8))
 
-    # ── Блок 1: Главная рекомендация ──
     story.append(Paragraph("Рекомендованная оптимальная цена", s["h2"]))
     q1, q3 = payload.competitive_range
     rec_text = (
@@ -229,7 +222,6 @@ def generate_pdf(
     story.append(Spacer(1, 6))
     story.append(Paragraph(payload.reasoning, s["base"]))
 
-    # ── Блок 2: Статистика рынка ──
     story.append(Paragraph("Статистика рынка", s["h2"]))
     st = payload.competitors.stats
     stats_data = [
@@ -258,7 +250,6 @@ def generate_pdf(
     ]))
     story.append(stats_tbl)
 
-    # ── Блок 3: Три сценария ──
     story.append(Paragraph("Три ценовых сценария", s["h2"]))
     scen_data = [["Сценарий", "Цена, р.", "Прибыль, р.", "Рентаб., %", "Безубыт., р.", "Конкур.", "Спрос"]]
     for sc in payload.scenarios:
@@ -286,7 +277,6 @@ def generate_pdf(
     ]))
     story.append(scen_tbl)
 
-    # ── Блок 4: Расклад юнит-экономики ──
     bd = payload.breakdown
     story.append(Paragraph("Расклад юнит-экономики для рекомендуемой цены", s["h2"]))
     econ_data = [
@@ -324,7 +314,6 @@ def generate_pdf(
     ]))
     story.append(econ_tbl)
 
-    # ── Блок 5: ML-модель ──
     if payload.ml:
         story.append(Paragraph("Метрики ML-модели рыночной цены", s["h2"]))
         ml_data = [
@@ -347,7 +336,6 @@ def generate_pdf(
         ]))
         story.append(ml_tbl)
 
-    # ── Футер ──
     story.append(Spacer(1, 20))
     story.append(Paragraph(
         "Отчёт сгенерирован платформой Specula — Intelligence Platform для селлеров маркетплейсов. "

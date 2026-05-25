@@ -26,10 +26,6 @@ class PdfReportRequest(BaseModel):
 
 @router.post("/pdf")
 async def report_pdf(body: PdfReportRequest) -> Response:
-    """
-    Принимает результат рекомендации + исходные параметры,
-    возвращает PDF-отчёт готовый к скачиванию.
-    """
     try:
         pdf_bytes = generate_pdf(body.payload, body.query, body.category)
     except Exception as exc:
@@ -39,9 +35,6 @@ async def report_pdf(body: PdfReportRequest) -> Response:
             status_code=500,
             detail=f"Ошибка генерации PDF: {type(exc).__name__}: {exc}\n{tb}",
         )
-
-    # RFC 5987: ASCII-safe имя для старых клиентов + filename*=UTF-8 для современных.
-    # HTTP-заголовки должны быть latin-1, поэтому кириллицу в filename= нельзя.
     full_name = f"specula_report_{body.query[:40]}.pdf".replace(" ", "_")
     ascii_fallback = "specula_report.pdf"
     utf8_encoded = quote(full_name, safe="")

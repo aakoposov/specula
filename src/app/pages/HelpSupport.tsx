@@ -14,19 +14,19 @@ import {
 
 export function HelpSupport() {
   return (
-    <div className="p-6 space-y-6 max-w-5xl mx-auto">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6 max-w-5xl mx-auto">
       {/* Шапка */}
       <div
-        className="rounded-2xl p-8 bg-gradient-to-br from-indigo-600 to-purple-600 text-white"
+        className="rounded-2xl p-5 md:p-8 bg-gradient-to-br from-indigo-600 to-purple-600 text-white"
         style={{ boxShadow: "0 10px 40px rgba(99,102,241,0.25)" }}
       >
-        <div className="flex items-start gap-4">
-          <div className="w-14 h-14 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
-            <BookOpen className="w-7 h-7" />
+        <div className="flex items-start gap-3 md:gap-4">
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+            <BookOpen className="w-6 h-6 md:w-7 md:h-7" />
           </div>
-          <div>
-            <h2 className="text-2xl font-bold mb-2">Помощь и поддержка</h2>
-            <p className="text-white/85 leading-relaxed">
+          <div className="min-w-0">
+            <h2 className="text-xl md:text-2xl font-bold mb-1 md:mb-2">Помощь и поддержка</h2>
+            <p className="text-white/85 text-sm md:text-base leading-relaxed">
               Specula — аналитическая платформа для продавцов маркетплейсов
               Wildberries и Яндекс Маркет. Помогает оценивать конкурентов в
               реальном времени и подбирать оптимальную цену с учётом юнит-экономики
@@ -38,7 +38,7 @@ export function HelpSupport() {
 
       {/* Кому полезна */}
       <div
-        className="rounded-2xl p-6 bg-white"
+        className="rounded-2xl p-4 md:p-6 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
         <div className="flex items-center gap-2 mb-4">
@@ -46,7 +46,7 @@ export function HelpSupport() {
           <h3 className="text-lg font-semibold text-slate-800">Кому и чем полезна платформа</h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
           <div className="p-4 rounded-xl border border-slate-200">
             <h4 className="font-semibold text-slate-800 mb-2">Начинающим селлерам</h4>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -84,7 +84,7 @@ export function HelpSupport() {
 
       {/* Инструкция */}
       <div
-        className="rounded-2xl p-6 bg-white"
+        className="rounded-2xl p-4 md:p-6 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
         <div className="flex items-center gap-2 mb-5">
@@ -93,8 +93,8 @@ export function HelpSupport() {
         </div>
 
         {/* Шаг 1 */}
-        <div className="flex gap-4 mb-6">
-          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">
+        <div className="flex gap-3 md:gap-4 mb-6">
+          <div className="flex-shrink-0 w-9 h-9 md:w-10 md:h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">
             1
           </div>
           <div className="flex-1">
@@ -119,8 +119,8 @@ export function HelpSupport() {
         </div>
 
         {/* Шаг 2 */}
-        <div className="flex gap-4 mb-6">
-          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">
+        <div className="flex gap-3 md:gap-4 mb-6">
+          <div className="flex-shrink-0 w-9 h-9 md:w-10 md:h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">
             2
           </div>
           <div className="flex-1">
@@ -153,8 +153,8 @@ export function HelpSupport() {
         </div>
 
         {/* Шаг 3 */}
-        <div className="flex gap-4">
-          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">
+        <div className="flex gap-3 md:gap-4">
+          <div className="flex-shrink-0 w-9 h-9 md:w-10 md:h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">
             3
           </div>
           <div className="flex-1">
@@ -175,7 +175,7 @@ export function HelpSupport() {
 
       {/* Как это устроено под капотом */}
       <div
-        className="rounded-2xl p-6 bg-white"
+        className="rounded-2xl p-4 md:p-6 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
         <div className="flex items-center gap-2 mb-4">
@@ -227,7 +227,7 @@ export function HelpSupport() {
 
       {/* Что мы делаем с данными */}
       <div
-        className="rounded-2xl p-6 bg-white"
+        className="rounded-2xl p-4 md:p-6 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
         <div className="flex items-center gap-2 mb-3">
@@ -244,14 +244,14 @@ export function HelpSupport() {
 
       {/* Контакты / FAQ */}
       <div
-        className="rounded-2xl p-6 bg-white"
+        className="rounded-2xl p-4 md:p-6 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
         <div className="flex items-center gap-2 mb-4">
           <MessageCircle className="w-5 h-5 text-indigo-600" />
           <h3 className="text-lg font-semibold text-slate-800">Связаться с поддержкой</h3>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
           <div className="flex items-start gap-3 p-4 rounded-xl border border-slate-200">
             <Mail className="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" />
             <div>
@@ -269,9 +269,6 @@ export function HelpSupport() {
             </div>
           </div>
         </div>
-        <p className="text-xs text-slate-400 mt-4">
-          Проект разработан как дипломная работа. Контакты указаны условно.
-        </p>
       </div>
     </div>
   );

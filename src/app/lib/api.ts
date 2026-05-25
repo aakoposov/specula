@@ -156,6 +156,56 @@ export interface SavedProduct extends SavedProductIn {
   created_at: string;
 }
 
+// ───────── Alerts ─────────
+
+export type AlertType =
+  | "price_drop"
+  | "price_rise"
+  | "our_below_q1"
+  | "our_above_q3"
+  | "new_competitor"
+  | "monitor_error"
+  | "test";
+
+export type AlertSeverity = "info" | "warning" | "critical";
+
+export interface AlertItem {
+  id: string;
+  type: AlertType;
+  severity: AlertSeverity;
+  title: string;
+  body: string;
+  created_at: string;
+  product_id: string | null;
+  product_name: string | null;
+  payload: Record<string, unknown> | null;
+  is_read: boolean;
+  email_sent: boolean;
+}
+
+export interface AlertFeedResponse {
+  items: AlertItem[];
+  total: number;
+  unread: number;
+}
+
+export interface AlertRules {
+  email_enabled: boolean;
+  in_app_enabled: boolean;
+  price_change_pct: number;
+  cooldown_minutes: number;
+  enabled_types: AlertType[];
+}
+
+export interface FireEventRequest {
+  type: AlertType;
+  severity?: AlertSeverity;
+  title: string;
+  body: string;
+  product_id?: string | null;
+  payload?: Record<string, unknown> | null;
+}
+
 // ───────── Управление токеном ─────────
 
 const TOKEN_KEY = "diplom_auth_token";
@@ -298,6 +348,85 @@ export const api = {
     return request<PriceRecommendResponse>("/api/price/recommend", {
       method: "POST",
       body: { query, marketplace, category, economics, competitors: competitors ?? null },
+    });
+  },
+
+  // ───────── Alerts ─────────
+
+  async getAlertsFeed(opts: {
+    limit?: number;
+    offset?: number;
+    onlyUnread?: boolean;
+  } = {}): Promise<AlertFeedResponse> {
+    const qs = new URLSearchParams();
+    qs.set("limit", String(opts.limit ?? 100));
+    qs.set("offset", String(opts.offset ?? 0));
+    qs.set("only_unread", String(Boolean(opts.onlyUnread)));
+    return request<AlertFeedResponse>(`/api/alerts/feed?${qs.toString()}`, { auth: true });
+  },
+
+  async getAlertsUnreadCount(): Promise<number> {
+    const r = await request<{ unread: number }>("/api/alerts/unread-count", { auth: true });
+    return r.unread;
+  },
+
+  async markAlertRead(alertId: string): Promise<void> {
+    await request("/api/alerts/read", {
+      method: "POST",
+      auth: true,
+      body: { alert_id: alertId },
+    });
+  },
+
+  async markAllAlertsRead(): Promise<{ changed: number }> {
+    return request<{ changed: number }>("/api/alerts/read-all", {
+      method: "POST",
+      auth: true,
+    });
+  },
+
+  async deleteAlert(alertId: string): Promise<void> {
+    await request(`/api/alerts/${alertId}`, { method: "DELETE", auth: true });
+  },
+
+  async getAlertRules(): Promise<AlertRules> {
+    return request<AlertRules>("/api/alerts/rules", { auth: true });
+  },
+
+  async updateAlertRules(rules: AlertRules): Promise<AlertRules> {
+    return request<AlertRules>("/api/alerts/rules", {
+      method: "PUT",
+      auth: true,
+      body: rules,
+    });
+  },
+
+  async fireAlert(req: FireEventRequest): Promise<AlertItem | null> {
+    return request<AlertItem | null>("/api/alerts/fire", {
+      method: "POST",
+      auth: true,
+      body: req,
+    });
+  },
+
+  async sendTestEmail(): Promise<{ ok: boolean; mode: string; detail: string | null }> {
+    return request("/api/alerts/test-email", {
+      method: "POST",
+      auth: true,
+      body: {},
+    });
+  },
+
+  async runMonitorOnce(): Promise<{
+    users: number;
+    products: number;
+    alerts_fired: number;
+    errors: number;
+  }> {
+    return request("/api/alerts/monitor/run", {
+      method: "POST",
+      auth: true,
+      body: {},
     });
   },
 

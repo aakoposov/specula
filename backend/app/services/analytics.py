@@ -14,8 +14,6 @@ from ..models.schemas import (
 )
 
 
-# ── Базовая статистика ──────────────────────────────────────────────────────
-
 def _basic_stats(prices: list[float]) -> BasicStats:
     if not prices:
         return BasicStats(min=0, max=0, avg=0, median=0, q1=0, q3=0, count=0)
@@ -30,8 +28,6 @@ def _basic_stats(prices: list[float]) -> BasicStats:
         count=int(arr.size),
     )
 
-
-# ── Сегментация на эконом / средний / премиум ───────────────────────────────
 
 def _segments(prices: list[float], stats: BasicStats) -> list[PriceSegment]:
     """Делит цены на 3 сегмента по квартилям: эконом (<Q1), средний (Q1–Q3), премиум (>Q3)."""
@@ -75,8 +71,6 @@ def _segments(prices: list[float], stats: BasicStats) -> list[PriceSegment]:
         )
     return segments
 
-
-# ── Density-scoring: вычисление "лучшей" цены ────────────────────────────────
 
 def density_score_recommendation(products: list[CompetitorProduct]) -> Optional[float]:
     """
@@ -129,8 +123,6 @@ def density_score_recommendation(products: list[CompetitorProduct]) -> Optional[
     return best_center
 
 
-# ── Индекс конкурентности ────────────────────────────────────────────────────
-
 def competitiveness_index(products: list[CompetitorProduct]) -> float:
     """
     Индекс конкурентности (1–10): насколько ниша забита и насколько силён средний игрок.
@@ -164,8 +156,6 @@ def competitiveness_index(products: list[CompetitorProduct]) -> float:
     total = 0.5 * count_score + 0.25 * rating_score + 0.25 * reviews_score
     return round(min(10.0, max(1.0, total)), 1)
 
-
-# ── Высокоуровневая сборка ответа ────────────────────────────────────────────
 
 def build_competitors_response(
     query: str,

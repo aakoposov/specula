@@ -106,9 +106,9 @@ export function MyProducts() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6">
       {/* Шапка */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold text-slate-800">Мои товары</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -117,7 +117,7 @@ export function MyProducts() {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition-colors"
+          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition-colors tap-target w-full sm:w-auto"
         >
           <Plus className="w-4 h-4" />
           Новый товар
@@ -135,12 +135,12 @@ export function MyProducts() {
       {/* Форма нового товара */}
       {showForm && (
         <div
-          className="rounded-2xl p-6 bg-white"
+          className="rounded-2xl p-4 md:p-6 bg-white"
           style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
         >
           <h3 className="font-semibold text-slate-800 mb-4">Добавить товар</h3>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
               <div>
                 <label className="block text-sm text-slate-600 mb-1">Название товара</label>
                 <input
@@ -260,7 +260,7 @@ export function MyProducts() {
         </div>
       ) : !products || products.length === 0 ? (
         <div
-          className="rounded-2xl p-12 flex flex-col items-center justify-center text-center bg-white"
+          className="rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center bg-white"
           style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
         >
           <div className="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center mb-4">
@@ -279,11 +279,11 @@ export function MyProducts() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {products.map((p) => (
             <div
               key={p.id}
-              className="rounded-2xl p-5 bg-white hover:shadow-lg transition-shadow"
+              className="rounded-2xl p-4 md:p-5 bg-white hover:shadow-lg transition-shadow"
               style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
             >
               <div className="flex items-start justify-between mb-3">

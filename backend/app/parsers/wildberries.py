@@ -14,7 +14,6 @@ from .common import calc_discount_pct, clean_price, extract_number, safe_attr, s
 class WildberriesParser(BaseMarketplaceParser):
     name = "Wildberries"
     url = "https://www.wildberries.ru"
-    # Прямой URL поиска WB — надёжнее чем кликать по строке на главной.
     search_url_template = "https://www.wildberries.ru/catalog/0/search.aspx?search={query}"
 
     selectors = ParserSelectors(

@@ -49,16 +49,16 @@ const insightCards = [
 
 export function MarketInsights() {
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6">
       {/* Stat row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         {[
           { label: "Market Price Index", value: "105.2", change: "+1.5 pts", icon: Activity, color: "#6366f1", up: true },
           { label: "Avg Demand Change", value: "+3.8%", change: "vs last month", icon: TrendingUp, color: "#22c55e", up: true },
           { label: "New Competitor SKUs", value: "47", change: "+12 this week", icon: Globe, color: "#f59e0b", up: false },
           { label: "Price Opportunities", value: "4", change: "Actionable insights", icon: Award, color: "#8b5cf6", up: true },
         ].map((item) => (
-          <div key={item.label} className="rounded-2xl p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div key={item.label} className="rounded-2xl p-4 md:p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <div className="flex items-start justify-between mb-3">
               <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: `${item.color}15` }}>
                 <item.icon size={18} style={{ color: item.color }} />
@@ -68,7 +68,7 @@ export function MarketInsights() {
                 {item.up ? "Up" : "Watch"}
               </span>
             </div>
-            <div className="text-2xl font-semibold text-slate-800">{item.value}</div>
+            <div className="text-lg md:text-2xl font-semibold text-slate-800">{item.value}</div>
             <div className="text-xs text-slate-500 mt-0.5">{item.label}</div>
             <div className="text-xs text-slate-400 mt-1">{item.change}</div>
           </div>
@@ -76,7 +76,7 @@ export function MarketInsights() {
       </div>
 
       {/* AI Insights */}
-      <div className="rounded-2xl p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+      <div className="rounded-2xl p-4 md:p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
         <h3 className="text-slate-800 mb-4">AI-Generated Insights</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {insightCards.map((insight, i) => (
@@ -107,7 +107,7 @@ export function MarketInsights() {
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Market Trends */}
-        <div className="rounded-2xl p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+        <div className="rounded-2xl p-4 md:p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
           <h3 className="text-slate-800 mb-1">Category Price Trends (%)</h3>
           <p className="text-xs text-slate-400 mb-4">Month-over-month price change by category</p>
           <ResponsiveContainer width="100%" height={220}>
@@ -126,7 +126,7 @@ export function MarketInsights() {
         </div>
 
         {/* Market Share */}
-        <div className="rounded-2xl p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+        <div className="rounded-2xl p-4 md:p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
           <h3 className="text-slate-800 mb-1">Market Share Evolution</h3>
           <p className="text-xs text-slate-400 mb-4">Our vs. top competitors share over time</p>
           <ResponsiveContainer width="100%" height={220}>
@@ -152,7 +152,7 @@ export function MarketInsights() {
 
       {/* Price Index + Demand Elasticity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+        <div className="rounded-2xl p-4 md:p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
           <h3 className="text-slate-800 mb-1">Market Price Index</h3>
           <p className="text-xs text-slate-400 mb-4">Overall market price level (base = 100)</p>
           <ResponsiveContainer width="100%" height={180}>
@@ -173,7 +173,7 @@ export function MarketInsights() {
         </div>
 
         {/* Demand Elasticity */}
-        <div className="rounded-2xl p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+        <div className="rounded-2xl p-4 md:p-5" style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
           <h3 className="text-slate-800 mb-1">Demand Elasticity by Category</h3>
           <p className="text-xs text-slate-400 mb-4">Price sensitivity — lower = more elastic</p>
           <div className="space-y-3">

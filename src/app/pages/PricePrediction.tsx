@@ -148,7 +148,6 @@ export function PricePrediction() {
 
   const [selectedTaxSystem, setSelectedTaxSystem] = useState("УСН 1%");
 
-  // Новые состояния: маркетплейс + выбранная категория + результат расчёта
   const [selectedMarketplace, setSelectedMarketplace] = useState<Marketplace>("wildberries");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [isCalculating, setIsCalculating] = useState(false);
@@ -315,10 +314,10 @@ export function PricePrediction() {
   );
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6">
       <div className="space-y-4">
           {/* Search Product */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <div className="mb-4">
               <label className="block text-sm text-slate-600 mb-2">Введите название товара для расчета</label>
               <div className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-3">
@@ -422,7 +421,7 @@ export function PricePrediction() {
           </div>
 
           {/* Кнопка «Проанализировать рынок» — запуск Этапа 1 */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <button
               onClick={handleAnalyzeMarket}
               disabled={isAnalyzing || !productName.trim()}
@@ -477,42 +476,42 @@ export function PricePrediction() {
               )}
 
               {/* Базовый анализ рынка — четыре карточки */}
-              <div className="rounded-2xl p-6 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+              <div className="rounded-2xl p-4 md:p-6 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
                 <h3 className="text-slate-800 font-semibold mb-4">Базовый анализ рынка</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-50">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                  <div className="p-3 md:p-4 rounded-xl bg-slate-50">
                     <div className="flex items-center gap-2 mb-2">
                       <TrendingDown className="w-4 h-4 text-green-600" />
                       <span className="text-xs text-slate-500">Минимальная</span>
                     </div>
-                    <div className="text-2xl font-bold text-slate-800">{rub(marketData.stats.min)}</div>
+                    <div className="text-lg md:text-2xl font-bold text-slate-800">{rub(marketData.stats.min)}</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50">
+                  <div className="p-3 md:p-4 rounded-xl bg-slate-50">
                     <div className="flex items-center gap-2 mb-2">
                       <TrendingUp className="w-4 h-4 text-red-600" />
                       <span className="text-xs text-slate-500">Максимальная</span>
                     </div>
-                    <div className="text-2xl font-bold text-slate-800">{rub(marketData.stats.max)}</div>
+                    <div className="text-lg md:text-2xl font-bold text-slate-800">{rub(marketData.stats.max)}</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-indigo-50">
+                  <div className="p-3 md:p-4 rounded-xl bg-indigo-50">
                     <div className="flex items-center gap-2 mb-2">
                       <Package className="w-4 h-4 text-indigo-600" />
                       <span className="text-xs text-slate-500">Средняя</span>
                     </div>
-                    <div className="text-2xl font-bold text-indigo-600">{rub(marketData.stats.avg)}</div>
+                    <div className="text-lg md:text-2xl font-bold text-indigo-600">{rub(marketData.stats.avg)}</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-amber-50">
+                  <div className="p-3 md:p-4 rounded-xl bg-amber-50">
                     <div className="flex items-center gap-2 mb-2">
                       <Package className="w-4 h-4 text-amber-600" />
                       <span className="text-xs text-slate-500">Медианная</span>
                     </div>
-                    <div className="text-2xl font-bold text-amber-600">{rub(marketData.stats.median)}</div>
+                    <div className="text-lg md:text-2xl font-bold text-amber-600">{rub(marketData.stats.median)}</div>
                   </div>
                 </div>
               </div>
 
               {/* Сегменты */}
-              <div className="rounded-2xl p-6 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+              <div className="rounded-2xl p-4 md:p-6 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
                 <h3 className="text-slate-800 font-semibold mb-4">Сегментация рынка по квартилям</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {["Эконом", "Средний", "Премиум"].map((segName) => {
@@ -547,7 +546,7 @@ export function PricePrediction() {
 
               {/* Таблица конкурентов (кратко — первые 10) */}
               <div className="rounded-2xl overflow-hidden bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
-                <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div className="px-4 md:px-6 py-3 md:py-4 border-b border-slate-100 flex items-center justify-between">
                   <div>
                     <h3 className="text-slate-800 font-semibold">Конкуренты ({marketData.products.length})</h3>
                     <p className="text-xs text-slate-400 mt-0.5">Полная таблица всех спарсенных товаров</p>
@@ -608,7 +607,7 @@ export function PricePrediction() {
               </div>
 
               {/* Гистограмма */}
-              <div className="rounded-2xl p-6 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+              <div className="rounded-2xl p-4 md:p-6 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
                 <h3 className="text-slate-800 font-semibold mb-2">Ценовое распределение</h3>
                 <p className="text-xs text-slate-400 mb-6">
                   Гистограмма по реально спарсенным {marketData.products.length} товарам, 8 равных бакетов
@@ -655,8 +654,8 @@ export function PricePrediction() {
           {marketData && economyOpen && (
           <>
           {/* Price Calculation Fields */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
-            <div className="grid grid-cols-2 gap-4 mb-4">
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mb-4">
               <div>
                 <label className="block text-sm text-slate-500 mb-2 flex items-center gap-1">
                   Себестоимость
@@ -699,7 +698,7 @@ export function PricePrediction() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mb-4">
               <div>
                 <label className="block text-sm text-slate-500 mb-2 flex items-center gap-1">
                   Скидка продавца, %
@@ -744,7 +743,7 @@ export function PricePrediction() {
           </div>
 
           {/* Work Scheme Selection */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <label className="block text-sm text-slate-500 mb-3 flex items-center gap-1">
               Схема работы с маркетплейсом
               <Tooltip>
@@ -777,7 +776,7 @@ export function PricePrediction() {
           {selectedScheme === "FBO" && (
             <>
               {/* Warehouse Selection for FBO */}
-              <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+              <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
                 <label className="block text-sm text-slate-500 mb-3 flex items-center gap-1">
                   Склад
                   <Tooltip>
@@ -821,8 +820,8 @@ export function PricePrediction() {
               </div>
 
               {/* Dimensions for FBO */}
-              <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
-                <div className="grid grid-cols-3 gap-4">
+              <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+                <div className="grid grid-cols-3 gap-2 md:gap-4">
                   <div>
                     <label className="block text-sm text-slate-500 mb-2 flex items-center gap-1">
                       Ширина упак., см
@@ -889,8 +888,8 @@ export function PricePrediction() {
           )}
 
           {(selectedScheme === "FBS" || selectedScheme === "DBS" || selectedScheme === "Экспресс") && (
-            <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
-              <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
                 <div>
                   <label className="block text-sm text-slate-500 mb-2 flex items-center gap-1">
                     Стоимость хранения в месяц, ₽
@@ -936,8 +935,8 @@ export function PricePrediction() {
           )}
 
           {/* Common Additional Costs */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
-            <div className="grid grid-cols-2 gap-4">
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
               <div>
                 <label className="block text-sm text-slate-500 mb-2 flex items-center gap-1">
                   Расходы на рекламу, ₽
@@ -982,7 +981,7 @@ export function PricePrediction() {
           </div>
 
           {/* Tax System */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <label className="block text-sm text-slate-500 mb-3 flex items-center gap-1">
               Система налогообложения
               <Tooltip>
@@ -1012,7 +1011,7 @@ export function PricePrediction() {
           </div>
 
           {/* Calculate Button */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <button
               onClick={handleCalculate}
               disabled={isCalculating || !productName.trim() || !marketData}
@@ -1049,16 +1048,16 @@ export function PricePrediction() {
           {result && !isCalculating && (
             <div className="space-y-4">
               {/* Рекомендуемая цена */}
-              <div className="rounded-2xl p-6 bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-lg">
-                <div className="flex items-start justify-between flex-wrap gap-4">
+              <div className="rounded-2xl p-4 md:p-6 bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-lg">
+                <div className="flex items-start justify-between flex-wrap gap-3 md:gap-4">
                   <div>
                     <div className="text-xs uppercase tracking-wide opacity-80 mb-1">
                       Рекомендованная оптимальная цена
                     </div>
-                    <div className="text-5xl font-bold">
+                    <div className="text-3xl md:text-5xl font-bold">
                       {Math.round(result.recommended_price).toLocaleString("ru-RU")} ₽
                     </div>
-                    <div className="text-sm opacity-90 mt-2">
+                    <div className="text-xs md:text-sm opacity-90 mt-2">
                       Конкурентный диапазон Q1–Q3:{" "}
                       <strong>
                         {Math.round(result.competitive_range[0]).toLocaleString("ru-RU")}–
@@ -1070,7 +1069,7 @@ export function PricePrediction() {
                     <div className="text-xs uppercase tracking-wide opacity-80 mb-1">
                       Индекс конкурентности
                     </div>
-                    <div className="text-4xl font-bold">{result.competitiveness_index}/10</div>
+                    <div className="text-2xl md:text-4xl font-bold">{result.competitiveness_index}/10</div>
                     <div className="text-xs opacity-80 mt-1">
                       {result.competitiveness_index >= 7
                         ? "высокая конкуренция"
@@ -1106,7 +1105,7 @@ export function PricePrediction() {
 
               {/* ML-модель */}
               {result.ml && (
-                <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+                <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
                   <h3 className="text-slate-800 font-semibold mb-3">ML-модель рынка</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
                     <div>
@@ -1134,9 +1133,9 @@ export function PricePrediction() {
               )}
 
               {/* Три сценария */}
-              <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+              <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
                 <h3 className="text-slate-800 font-semibold mb-4">Три ценовых сценария</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
                   {result.scenarios.map((sc) => {
                     const palette =
                       sc.name === "Эконом"
@@ -1152,7 +1151,7 @@ export function PricePrediction() {
                             спрос: {sc.expected_demand}
                           </span>
                         </div>
-                        <div className={`text-3xl font-bold ${palette.h}`}>
+                        <div className={`text-2xl md:text-3xl font-bold ${palette.h}`}>
                           {Math.round(sc.price).toLocaleString("ru-RU")} ₽
                         </div>
                         <div className={`text-xs ${palette.sub} mt-2`}>
@@ -1188,9 +1187,9 @@ export function PricePrediction() {
                 bd.acquiring_cost
               : null;
             return (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mt-4 md:mt-6">
           {/* Profit from Batch */}
-          <div className="rounded-2xl p-5 bg-slate-50" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div className="rounded-2xl p-4 md:p-5 bg-slate-50" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <h3 className="text-slate-800 font-semibold mb-4">Сводка по сделке</h3>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
@@ -1282,7 +1281,7 @@ export function PricePrediction() {
           </div>
 
           {/* Commercial Costs */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <h3 className="text-slate-800 font-semibold mb-4">Коммерческие расходы</h3>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
@@ -1332,7 +1331,7 @@ export function PricePrediction() {
           </div>
 
           {/* Profit per Unit */}
-          <div className="rounded-2xl p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
+          <div className="rounded-2xl p-4 md:p-5 bg-white" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}>
             <h3 className="text-slate-800 font-semibold mb-4">Прибыль с единицы товара</h3>
             <div className="space-y-3">
               <div className="flex justify-between items-center">

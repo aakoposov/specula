@@ -3,7 +3,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
-from .routers import auth, competitors, price, products, reports
+from .routers import alerts, auth, competitors, price, products, reports
+from .services import monitor
 
 
 app = FastAPI(
@@ -31,3 +32,16 @@ app.include_router(competitors.router, prefix="/api/competitors", tags=["competi
 app.include_router(price.router, prefix="/api/price", tags=["price"])
 app.include_router(products.router, prefix="/api/products", tags=["products"])
 app.include_router(reports.router, prefix="/api/reports", tags=["reports"])
+app.include_router(alerts.router, prefix="/api/alerts", tags=["alerts"])
+
+
+@app.on_event("startup")
+async def _on_startup() -> None:
+    """Запуск фонового монитора, если он включён настройками."""
+    monitor.start_background_monitor()
+
+
+@app.on_event("shutdown")
+async def _on_shutdown() -> None:
+    """Корректная остановка фоновой задачи мониторинга."""
+    await monitor.stop_background_monitor()

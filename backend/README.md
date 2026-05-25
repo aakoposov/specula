@@ -127,5 +127,3 @@ source venv/bin/activate
 python tests/test_recommendation_smoke.py
 ```
 
-Тест генерирует 40 фейковых конкурентов, прогоняет весь pipeline и
-печатает рекомендацию, расклад, ML-метрики и три сценария.

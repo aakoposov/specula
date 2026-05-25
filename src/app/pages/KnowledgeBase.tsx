@@ -46,19 +46,19 @@ export function KnowledgeBase() {
   }, [search]);
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl mx-auto">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6 max-w-5xl mx-auto">
       {/* Шапка */}
       <div
-        className="rounded-2xl p-8 bg-gradient-to-br from-emerald-600 to-teal-600 text-white"
+        className="rounded-2xl p-5 md:p-8 bg-gradient-to-br from-emerald-600 to-teal-600 text-white"
         style={{ boxShadow: "0 10px 40px rgba(16,185,129,0.2)" }}
       >
-        <div className="flex items-start gap-4">
-          <div className="w-14 h-14 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
-            <GraduationCap className="w-7 h-7" />
+        <div className="flex items-start gap-3 md:gap-4">
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+            <GraduationCap className="w-6 h-6 md:w-7 md:h-7" />
           </div>
-          <div>
-            <h2 className="text-2xl font-bold mb-2">База знаний</h2>
-            <p className="text-white/85 leading-relaxed">
+          <div className="min-w-0">
+            <h2 className="text-xl md:text-2xl font-bold mb-1 md:mb-2">База знаний</h2>
+            <p className="text-white/85 text-sm md:text-base leading-relaxed">
               Термины, чек-листы и статьи для селлеров маркетплейсов. Собрано из публичных
               источников — школы селлера WB, официальных инструкций, профильных СМИ.
             </p>
@@ -68,11 +68,11 @@ export function KnowledgeBase() {
 
       {/* Табы + поиск */}
       <div
-        className="rounded-2xl p-4 bg-white"
+        className="rounded-2xl p-3 md:p-4 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
-        <div className="flex items-center gap-4 flex-wrap">
-          <div className="flex gap-2">
+        <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
+          <div className="flex gap-2 overflow-x-auto -mx-1 px-1 no-x-overflow">
             <TabButton active={tab === "glossary"} onClick={() => setTab("glossary")}>
               <Tag className="w-4 h-4" />
               Глоссарий
@@ -90,7 +90,7 @@ export function KnowledgeBase() {
           </div>
 
           {(tab === "glossary" || tab === "articles") && (
-            <div className="relative ml-auto flex-1 min-w-[200px] max-w-md">
+            <div className="relative md:ml-auto flex-1 min-w-0 md:max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 value={search}
@@ -116,7 +116,7 @@ export function KnowledgeBase() {
               >
                 <button
                   onClick={() => setExpandedTerm(isOpen ? null : t.term)}
-                  className="w-full text-left px-5 py-4 hover:bg-slate-50 transition-colors flex items-start justify-between gap-4"
+                  className="w-full text-left px-4 md:px-5 py-4 hover:bg-slate-50 transition-colors flex items-start justify-between gap-3 md:gap-4"
                 >
                   <div>
                     <h3 className="font-semibold text-slate-800 mb-1">{t.term}</h3>
@@ -129,7 +129,7 @@ export function KnowledgeBase() {
                   )}
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-0 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                  <div className="px-4 md:px-5 pb-5 pt-0 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
                     <p className="mt-3">{t.full}</p>
                   </div>
                 )}
@@ -148,7 +148,7 @@ export function KnowledgeBase() {
       {tab === "checklist" && (
         <div className="space-y-3">
           <div
-            className="rounded-2xl p-5 bg-indigo-50 border border-indigo-200 flex items-start gap-3"
+            className="rounded-2xl p-4 md:p-5 bg-indigo-50 border border-indigo-200 flex items-start gap-3"
           >
             <Lightbulb className="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" />
             <div>
@@ -172,9 +172,9 @@ export function KnowledgeBase() {
               >
                 <button
                   onClick={() => setExpandedStep(isOpen ? null : idx)}
-                  className="w-full text-left px-5 py-4 hover:bg-slate-50 transition-colors flex items-start gap-4"
+                  className="w-full text-left px-4 md:px-5 py-4 hover:bg-slate-50 transition-colors flex items-start gap-3 md:gap-4"
                 >
-                  <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center flex-shrink-0">
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center flex-shrink-0">
                     {idx + 1}
                   </div>
                   <div className="flex-1">
@@ -188,7 +188,7 @@ export function KnowledgeBase() {
                   )}
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-0 border-t border-slate-100">
+                  <div className="px-4 md:px-5 pb-5 pt-0 border-t border-slate-100">
                     <ul className="mt-3 space-y-2">
                       {step.details.map((d, i) => (
                         <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
@@ -216,8 +216,8 @@ export function KnowledgeBase() {
                 className="rounded-2xl bg-white overflow-hidden"
                 style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
               >
-                <div className="p-5">
-                  <div className="flex items-center gap-2 mb-2">
+                <div className="p-4 md:p-5">
+                  <div className="flex items-center gap-2 mb-2 flex-wrap">
                     <span className="text-xs px-2 py-1 rounded-full bg-indigo-100 text-indigo-700 font-medium">
                       {a.category}
                     </span>
@@ -226,7 +226,7 @@ export function KnowledgeBase() {
                       {a.readTime} мин
                     </span>
                   </div>
-                  <h3 className="font-semibold text-slate-800 text-lg mb-2">{a.title}</h3>
+                  <h3 className="font-semibold text-slate-800 text-base md:text-lg mb-2">{a.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{a.excerpt}</p>
                   {isOpen && (
                     <div className="mt-4 pt-4 border-t border-slate-100 space-y-3">

@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Optional
 
 from playwright.async_api import async_playwright, Browser, BrowserContext, Locator, Page
-
 from ..config import settings
 from ..models.schemas import CompetitorProduct
 from .common import (
@@ -29,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 class AntibotBlocked(RuntimeError):
-    """Маркетплейс показал антибот-страницу (капчу, блок по IP и т.п.)."""
+    pass
 
 
 @dataclass
@@ -39,12 +38,10 @@ class ParserSelectors:
 
 
 class BaseMarketplaceParser:
-    """Общий каркас парсера. Наследники реализуют _extract_product и задают селекторы."""
+
 
     name: str = ""
     url: str = ""
-    # Если задан — парсер сразу идёт на URL поиска (через `.format(query=...)`)
-    # вместо того чтобы искать input и печатать. Намного надёжнее.
     search_url_template: Optional[str] = None
     selectors: ParserSelectors
     max_products: int = settings.max_products
@@ -54,7 +51,7 @@ class BaseMarketplaceParser:
         async with async_playwright() as pw:
             browser: Browser = await pw.chromium.launch(
                 headless=settings.headless,
-                args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+                args=["--headless=new","--disable-blink-features=AutomationControlled", "--no-sandbox"],
             )
             try:
                 context: BrowserContext = await browser.new_context(
@@ -62,7 +59,6 @@ class BaseMarketplaceParser:
                     viewport={"width": 1440, "height": 900},
                     locale="ru-RU",
                     timezone_id="Europe/Moscow",
-                    # Реалистичные заголовки HTTP — ещё один слой маскировки
                     extra_http_headers={
                         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
                         "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
@@ -81,15 +77,20 @@ class BaseMarketplaceParser:
 
                 page: Page = await context.new_page()
                 page.set_default_timeout(self.page_timeout_ms)
-
                 return await self._run(page, query)
             finally:
                 await browser.close()
 
     async def _run(self, page: Page, query: str) -> list[CompetitorProduct]:
         if self.search_url_template:
-            # Быстрый путь — прямо идём на страницу поиска.
-            # Это обходит 90% проблем с оверлеями/баннерами/A-B-версиями главной.
+            logger.info("Прогрев сессии: открываю главную страницу %s", self.url)
+            try:
+                await page.goto(self.url, wait_until="domcontentloaded", timeout=10000)
+                await hdelay(DELAY_SHORT)
+                await page.evaluate("window.scrollTo(0, Math.random()*300)")
+                await hdelay((1.0, 2.0))
+            except Exception as e:
+                logger.debug("Ошибка при прогреве кук (не критично): %s", e)
             import urllib.parse
             target = self.search_url_template.format(query=urllib.parse.quote_plus(query))
             logger.info("Открываю страницу поиска: %s", target)
@@ -109,7 +110,6 @@ class BaseMarketplaceParser:
             await dismiss_popups(page)
             await hdelay(DELAY_SHORT)
 
-            # Случайный скролл — имитация (в try — не критично, если упадёт)
             try:
                 await page.evaluate("window.scrollTo(0, Math.random()*250)")
                 await hdelay(DELAY_SHORT)
@@ -118,7 +118,6 @@ class BaseMarketplaceParser:
                 logger.debug("pre-search scroll imitation failed: %s", exc)
             await hdelay((0.3, 0.7))
 
-            # Ищем поле поиска
             search_sel = await wait_for_any(page, self.selectors.search, self.page_timeout_ms)
             if not search_sel:
                 await self._dump_debug(page, "no_search")
@@ -136,8 +135,6 @@ class BaseMarketplaceParser:
             await hdelay((0.4, 0.9))
             await search_box.press("Enter")
 
-            # После Enter маркетплейс делает полный переход страницы —
-            # ждём, пока DOM стабилизируется, прежде чем что-то трогать.
             try:
                 await page.wait_for_load_state("domcontentloaded", timeout=self.page_timeout_ms)
             except Exception as exc:
@@ -145,9 +142,9 @@ class BaseMarketplaceParser:
             try:
                 await page.wait_for_load_state("networkidle", timeout=8000)
             except Exception:
-                pass  # networkidle может не наступить на SPA — это нормально
+                pass
 
-        # Проверяем, не антибот ли нас встретил
+
         try:
             html_snippet = await page.content()
             if looks_like_antibot(html_snippet):
@@ -162,11 +159,9 @@ class BaseMarketplaceParser:
         except Exception as exc:
             logger.debug("antibot check failed: %s", exc)
 
-        # Ждём карточки
         logger.info("Жду загрузки результатов…")
         found_card_sel = await wait_for_any(page, self.selectors.card, self.page_timeout_ms)
         if not found_card_sel:
-            # Повторная проверка — возможно антибот сработал пока мы ждали
             try:
                 html_snippet = await page.content()
                 if looks_like_antibot(html_snippet):
@@ -186,7 +181,6 @@ class BaseMarketplaceParser:
             )
 
         await hdelay(DELAY_MEDIUM)
-        # Скролл оборачиваем в защиту — если страница всё ещё переходит, просто пропустим
         try:
             await scroll_down(page)
         except Exception as exc:
@@ -212,17 +206,15 @@ class BaseMarketplaceParser:
 
         return results
 
-    # ---- Хуки, которые наследники могут переопределить ----
 
     async def _pre_search(self, page: Page) -> None:
-        """Дополнительные действия перед поиском (например, принять куки)."""
         pass
 
     async def _extract_product(self, card: Locator, position: int) -> Optional[CompetitorProduct]:
         raise NotImplementedError
 
     async def _dump_debug(self, page: Page, tag: str) -> None:
-        """При ошибке сохраняет скриншот и HTML в backend/debug/, чтобы посмотреть что видел браузер."""
+
         try:
             debug_dir = Path(__file__).resolve().parent.parent.parent / "debug"
             debug_dir.mkdir(exist_ok=True)

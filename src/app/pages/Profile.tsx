@@ -93,26 +93,26 @@ export function Profile() {
   }
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl mx-auto">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6 max-w-4xl mx-auto">
       {/* Шапка с аватаркой */}
       <div
-        className="rounded-2xl p-8 bg-gradient-to-br from-indigo-600 to-purple-600 text-white"
+        className="rounded-2xl p-5 md:p-8 bg-gradient-to-br from-indigo-600 to-purple-600 text-white"
         style={{ boxShadow: "0 10px 40px rgba(99,102,241,0.25)" }}
       >
-        <div className="flex items-center gap-5">
-          <div className="w-20 h-20 rounded-2xl bg-white/20 flex items-center justify-center text-3xl font-bold">
+        <div className="flex items-center gap-4 md:gap-5">
+          <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-white/20 flex items-center justify-center text-xl md:text-3xl font-bold flex-shrink-0">
             {initials}
           </div>
-          <div>
-            <h2 className="text-2xl font-bold">{info?.email ?? "—"}</h2>
-            <p className="text-white/80 text-sm mt-1">Аккаунт Specula</p>
+          <div className="min-w-0">
+            <h2 className="text-lg md:text-2xl font-bold truncate">{info?.email ?? "—"}</h2>
+            <p className="text-white/80 text-xs md:text-sm mt-1">Аккаунт Specula</p>
           </div>
         </div>
       </div>
 
       {/* Информация об аккаунте */}
       <div
-        className="rounded-2xl p-6 bg-white"
+        className="rounded-2xl p-4 md:p-6 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
         <div className="flex items-center gap-2 mb-4">
@@ -142,7 +142,7 @@ export function Profile() {
 
       {/* Смена пароля */}
       <div
-        className="rounded-2xl p-6 bg-white"
+        className="rounded-2xl p-4 md:p-6 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
         <div className="flex items-center gap-2 mb-4">
@@ -209,17 +209,17 @@ export function Profile() {
 
       {/* Выход */}
       <div
-        className="rounded-2xl p-6 bg-white"
+        className="rounded-2xl p-4 md:p-6 bg-white"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h3 className="text-lg font-semibold text-slate-800">Выйти из аккаунта</h3>
             <p className="text-xs text-slate-500 mt-1">Завершить текущую сессию</p>
           </div>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-lg border-2 border-red-200 text-red-600 font-medium hover:bg-red-50 transition-colors"
+            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border-2 border-red-200 text-red-600 font-medium hover:bg-red-50 transition-colors tap-target w-full sm:w-auto"
           >
             <LogOut className="w-4 h-4" />
             Выйти

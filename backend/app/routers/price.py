@@ -20,8 +20,6 @@ router = APIRouter()
 
 @router.post("/recommend", response_model=PriceRecommendResponse)
 async def recommend(body: PriceRecommendRequest) -> PriceRecommendResponse:
-    # Если фронт уже передал данные конкурентов с первого этапа — используем их,
-    # не парсим заново. Это нормальный режим на двухэтапной странице.
     if body.competitors is not None and body.competitors.products:
         logger.info("Using pre-fetched competitors from client (%d products)",
                     len(body.competitors.products))
@@ -31,7 +29,6 @@ async def recommend(body: PriceRecommendRequest) -> PriceRecommendResponse:
             category=body.category,
         )
 
-    # Иначе — обычный флоу: парсим, при ошибке — демо.
     demo_reason: Optional[str] = None
     try:
         products = await parse_marketplace(body.marketplace, body.query)

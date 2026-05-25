@@ -6,8 +6,6 @@ from pydantic import BaseModel, Field
 Marketplace = Literal["wildberries", "yandex_market"]
 
 
-# ---------- Competitors ----------
-
 class CompetitorProduct(BaseModel):
     position: int
     marketplace: str
@@ -22,11 +20,11 @@ class CompetitorProduct(BaseModel):
 
 
 class PriceSegment(BaseModel):
-    name: str           # "Эконом" / "Средний" / "Премиум"
+    name: str
     min_price: float
     max_price: float
     count: int
-    share_percent: float  # % товаров в сегменте
+    share_percent: float
 
 
 class BasicStats(BaseModel):
@@ -45,8 +43,8 @@ class CompetitorsResponse(BaseModel):
     products: List[CompetitorProduct]
     stats: BasicStats
     segments: List[PriceSegment]
-    is_demo: bool = False                         # True, если это сгенерированные демо-данные
-    demo_reason: Optional[str] = None              # почему отдали демо: "antibot", "parse_error" и т.п.
+    is_demo: bool = False
+    demo_reason: Optional[str] = None
 
 
 class CompetitorsRequest(BaseModel):
@@ -54,17 +52,15 @@ class CompetitorsRequest(BaseModel):
     marketplace: Marketplace
 
 
-# ---------- Price Recommendation ----------
-
 WorkScheme = Literal["FBS", "FBO", "DBS", "Экспресс"]
 
 
 class UnitEconomics(BaseModel):
     # Общие поля
-    cost_self_cost: float = 0          # себестоимость
-    price_per_unit: float = 0          # цена без скидки
-    discount_percent: float = 0        # скидка продавца %
-    spp_percent: float = 0              # СПП %
+    cost_self_cost: float = 0
+    price_per_unit: float = 0
+    discount_percent: float = 0
+    spp_percent: float = 0
 
     # Специфичные по схеме
     warehouse: Optional[str] = None
@@ -86,20 +82,19 @@ class UnitEconomics(BaseModel):
 class PriceRecommendRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=200)
     marketplace: Marketplace
-    category: Optional[str] = None          # категория WB для расчёта комиссии
+    category: Optional[str] = None
     economics: UnitEconomics
-    # Если передан — используем готовые данные с первого этапа, не парсим заново
     competitors: Optional[CompetitorsResponse] = None
 
 
 class Scenario(BaseModel):
-    name: str                       # "Эконом" / "Средний" / "Премиум"
+    name: str
     price: float
-    profit_per_unit: float          # чистая прибыль с единицы
-    margin_percent: float           # рентабельность
-    break_even_price: float         # точка безубыточности в ₽
+    profit_per_unit: float
+    margin_percent: float
+    break_even_price: float
     competitors_in_segment: int
-    expected_demand: str            # "высокий"/"средний"/"низкий"
+    expected_demand: str
 
 
 class EconomicsBreakdownOut(BaseModel):
@@ -128,21 +123,19 @@ class MLMetrics(BaseModel):
     mae: float
     n_train: int
     features: List[str]
-    market_prediction: float       # предсказание модели для товара пользователя
+    market_prediction: float
 
 
 class PriceRecommendResponse(BaseModel):
     recommended_price: float
-    competitive_range: Tuple[float, float]   # Q1–Q3
+    competitive_range: Tuple[float, float]
     scenarios: List[Scenario]
-    competitiveness_index: float              # 1–10
-    reasoning: str                             # текстовое объяснение
-    breakdown: EconomicsBreakdownOut           # расклад для recommended_price
-    ml: Optional[MLMetrics] = None             # если модель обучилась
+    competitiveness_index: float
+    reasoning: str
+    breakdown: EconomicsBreakdownOut
+    ml: Optional[MLMetrics] = None
     competitors: CompetitorsResponse
 
-
-# ---------- Auth ----------
 
 class RegisterRequest(BaseModel):
     email: str = Field(..., min_length=3)
@@ -158,3 +151,68 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     email: str
+
+
+AlertSeverity = Literal["info", "warning", "critical"]
+AlertType = Literal[
+    "price_drop",          #
+    "price_rise",
+    "our_below_q1",
+    "our_above_q3",
+    "new_competitor",
+    "monitor_error",
+    "test",
+]
+
+
+class AlertItem(BaseModel):
+    """Одно событие в ленте алертов."""
+    id: str
+    type: AlertType
+    severity: AlertSeverity = "info"
+    title: str
+    body: str
+    created_at: str
+    product_id: Optional[str] = None
+    product_name: Optional[str] = None
+    payload: Optional[dict] = None
+    is_read: bool = False
+    email_sent: bool = False
+
+
+class AlertFeedResponse(BaseModel):
+    items: List[AlertItem]
+    total: int
+    unread: int
+
+
+class AlertRules(BaseModel):
+    """Пользовательские правила формирования алертов."""
+    email_enabled: bool = True
+    in_app_enabled: bool = True
+
+    price_change_pct: float = Field(5.0, ge=0.5, le=50.0)
+
+
+    cooldown_minutes: int = Field(120, ge=5, le=24 * 60)
+
+    enabled_types: List[AlertType] = Field(
+        default_factory=lambda: [
+            "price_drop", "price_rise", "our_below_q1",
+            "our_above_q3", "new_competitor", "monitor_error",
+        ]
+    )
+
+
+class FireEventRequest(BaseModel):
+    type: AlertType
+    severity: AlertSeverity = "info"
+    title: str = Field(..., min_length=1, max_length=200)
+    body: str = Field(..., min_length=1, max_length=2000)
+    product_id: Optional[str] = None
+    payload: Optional[dict] = None
+
+
+class TestEmailRequest(BaseModel):
+    subject: Optional[str] = Field(None, max_length=200)
+    body: Optional[str] = Field(None, max_length=2000)

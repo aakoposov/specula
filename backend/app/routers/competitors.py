@@ -33,11 +33,7 @@ async def search_get(
 
 
 async def _do_search(query: str, marketplace: str) -> CompetitorsResponse:
-    """
-    Пытаемся спарсить маркетплейс. Если провалились — возвращаем
-    демо-данные с is_demo=True, чтобы платформа всегда была
-    работоспособной (важно для защиты диплома).
-    """
+
     demo_reason: Optional[str] = None
     try:
         products = await parse_marketplace(marketplace, query)

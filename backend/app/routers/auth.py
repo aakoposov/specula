@@ -45,7 +45,6 @@ async def login(body: LoginRequest) -> TokenResponse:
 async def me(email: str = Depends(get_current_email)) -> dict:
     info = auth_service.get_user_info(email)
     if not info:
-        # Токен валиден, но юзер удалён из БД
         raise HTTPException(status_code=404, detail="Пользователь не найден")
     return info
 

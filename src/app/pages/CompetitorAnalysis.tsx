@@ -91,10 +91,10 @@ export function CompetitorAnalysis() {
   const premSeg = segments.find((s) => s.name === "Премиум");
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6">
       {/* Форма поиска */}
       <div
-        className="rounded-2xl p-6"
+        className="rounded-2xl p-4 md:p-6"
         style={{
           background: "#ffffff",
           boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)",
@@ -205,7 +205,7 @@ export function CompetitorAnalysis() {
       {/* Анимация загрузки */}
       {isLoading && (
         <div
-          className="rounded-2xl p-12 flex flex-col items-center justify-center"
+          className="rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center"
           style={{
             background: "#ffffff",
             boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)",
@@ -245,55 +245,55 @@ export function CompetitorAnalysis() {
 
           {/* 1. Базовый анализ рынка */}
           <div
-            className="rounded-2xl p-6"
+            className="rounded-2xl p-4 md:p-6"
             style={{
               background: "#ffffff",
               boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)",
             }}
           >
             <h3 className="text-slate-800 mb-4">Базовый анализ рынка</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl bg-slate-50">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+              <div className="p-3 md:p-4 rounded-xl bg-slate-50">
                 <div className="flex items-center gap-2 mb-2">
                   <TrendingDown className="w-4 h-4 text-green-600" />
                   <span className="text-xs text-slate-500">Минимальная</span>
                 </div>
-                <div className="text-2xl font-bold text-slate-800">{rub(data.stats.min)}</div>
+                <div className="text-lg md:text-2xl font-bold text-slate-800">{rub(data.stats.min)}</div>
               </div>
-              <div className="p-4 rounded-xl bg-slate-50">
+              <div className="p-3 md:p-4 rounded-xl bg-slate-50">
                 <div className="flex items-center gap-2 mb-2">
                   <TrendingUp className="w-4 h-4 text-red-600" />
                   <span className="text-xs text-slate-500">Максимальная</span>
                 </div>
-                <div className="text-2xl font-bold text-slate-800">{rub(data.stats.max)}</div>
+                <div className="text-lg md:text-2xl font-bold text-slate-800">{rub(data.stats.max)}</div>
               </div>
-              <div className="p-4 rounded-xl bg-indigo-50">
+              <div className="p-3 md:p-4 rounded-xl bg-indigo-50">
                 <div className="flex items-center gap-2 mb-2">
                   <Package className="w-4 h-4 text-indigo-600" />
                   <span className="text-xs text-slate-500">Средняя</span>
                 </div>
-                <div className="text-2xl font-bold text-indigo-600">{rub(data.stats.avg)}</div>
+                <div className="text-lg md:text-2xl font-bold text-indigo-600">{rub(data.stats.avg)}</div>
               </div>
-              <div className="p-4 rounded-xl bg-amber-50">
+              <div className="p-3 md:p-4 rounded-xl bg-amber-50">
                 <div className="flex items-center gap-2 mb-2">
                   <Package className="w-4 h-4 text-amber-600" />
                   <span className="text-xs text-slate-500">Медианная</span>
                 </div>
-                <div className="text-2xl font-bold text-amber-600">{rub(data.stats.median)}</div>
+                <div className="text-lg md:text-2xl font-bold text-amber-600">{rub(data.stats.median)}</div>
               </div>
             </div>
           </div>
 
           {/* 2. Сегментация рынка */}
           <div
-            className="rounded-2xl p-6"
+            className="rounded-2xl p-4 md:p-6"
             style={{
               background: "#ffffff",
               boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)",
             }}
           >
             <h3 className="text-slate-800 mb-4">Сегментация рынка по квартилям</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
               <div className="p-5 rounded-xl border-2 border-green-200 bg-green-50">
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="font-semibold text-green-800">Эконом сегмент</h4>
@@ -356,7 +356,7 @@ export function CompetitorAnalysis() {
               boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)",
             }}
           >
-            <div className="px-6 py-4 border-b border-slate-100">
+            <div className="px-4 md:px-6 py-3 md:py-4 border-b border-slate-100">
               <h3 className="text-slate-800">Конкуренты ({data.products.length})</h3>
               <p className="text-xs text-slate-400 mt-0.5">
                 Детальная информация по каждому найденному предложению
@@ -454,7 +454,7 @@ export function CompetitorAnalysis() {
 
           {/* 4. Ценовое распределение */}
           <div
-            className="rounded-2xl p-6"
+            className="rounded-2xl p-4 md:p-6"
             style={{
               background: "#ffffff",
               boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)",
@@ -508,7 +508,7 @@ export function CompetitorAnalysis() {
       {/* Пустое состояние */}
       {!data && !isLoading && !error && (
         <div
-          className="rounded-2xl p-12 flex flex-col items-center justify-center"
+          className="rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center"
           style={{
             background: "#ffffff",
             boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)",

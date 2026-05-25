@@ -1,15 +1,5 @@
 """
-Юнит-тесты на сервис аутентификации (app/services/auth_service.py).
-
-Используем monkeypatch + tmp_path, чтобы перехватить USERS_FILE и не трогать
-боевой users.json. Проверяем:
-  * hash_password выдаёт разные хеши для одного пароля (bcrypt salt);
-  * verify_password принимает верный и отклоняет неверный;
-  * create_user сохраняет в файл и отклоняет дубликат email;
-  * authenticate работает на созданном пользователе;
-  * change_password меняет хеш, разрешая логин только новым паролем;
-  * bcrypt-пароль >72 байт корректно усекается и не валит хеширование;
-  * decode_token восстанавливает email из токена, создаваемого create_access_token.
+Юнит-тесты на сервис аутентификации
 """
 from __future__ import annotations
 
@@ -22,7 +12,6 @@ from app.services import auth_service
 
 @pytest.fixture
 def users_file(tmp_path: Path, monkeypatch) -> Path:
-    """Изолированный users.json, в который свободно можно писать в тесте."""
     fake = tmp_path / "users.json"
     monkeypatch.setattr(auth_service, "USERS_FILE", fake)
     return fake
@@ -32,7 +21,6 @@ class TestPasswordHashing:
     def test_hash_is_different_each_call(self):
         h1 = auth_service.hash_password("secret123")
         h2 = auth_service.hash_password("secret123")
-        # Salt гарантирует разные хеши для одного пароля
         assert h1 != h2
 
     def test_verify_correct_password(self):

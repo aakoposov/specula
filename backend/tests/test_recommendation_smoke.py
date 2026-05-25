@@ -1,21 +1,9 @@
-"""
-Дымовой тест: проверяем, что три слоя рекомендации (калькулятор + аналитика + ML)
-собираются в осмысленный ответ на синтетических данных конкурентов.
 
-Запуск:
-    cd backend
-    source venv/bin/activate
-    pip install -r requirements.txt
-    python -m pytest tests/ -v
-или простой запуск:
-    python tests/test_recommendation_smoke.py
-"""
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-# Делаем backend/ корнем импортов
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -29,7 +17,6 @@ from app.services.recommendation import recommend_price
 
 
 def _fake_products(n: int = 40) -> list[CompetitorProduct]:
-    """Генерируем правдоподобных конкурентов вокруг цены 1800 ₽."""
     import random
     random.seed(42)
     out: list[CompetitorProduct] = []

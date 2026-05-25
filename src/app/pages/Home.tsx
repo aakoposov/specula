@@ -40,7 +40,18 @@ export function Home() {
     return ARTICLES[day % ARTICLES.length];
   }, []);
 
-  const userName = email ? email.split("@")[0] : "Пользователь";
+  // Имя пользователя берётся из профиля (localStorage "userName" — единый
+  // источник, синхронизированный с боковой панелью Layout). Если оно
+  // не задано — фолбэк на префикс e-mail, и только потом — «Пользователь».
+  const userName = useMemo(() => {
+    const savedName = typeof window !== "undefined"
+      ? localStorage.getItem("userName")
+      : null;
+    if (savedName && savedName.trim()) return savedName.trim();
+    if (email) return email.split("@")[0];
+    return "Пользователь";
+  }, [email]);
+
   const greeting = (() => {
     const h = new Date().getHours();
     if (h < 6) return "Доброй ночи";
@@ -60,16 +71,16 @@ export function Home() {
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto">
+    <div className="p-4 md:p-6 space-y-4 md:space-y-6 max-w-6xl mx-auto">
       {/* Приветствие */}
       <div
-        className="rounded-2xl p-8 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white"
+        className="rounded-2xl p-5 md:p-8 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white"
         style={{ boxShadow: "0 10px 40px rgba(99,102,241,0.3)" }}
       >
-        <h2 className="text-2xl font-bold mb-1">
+        <h2 className="text-xl md:text-2xl font-bold mb-1">
           {greeting}, {userName}!
         </h2>
-        <p className="text-white/85 text-sm mb-6">
+        <p className="text-white/85 text-xs md:text-sm mb-4 md:mb-6">
           Что сегодня будем анализировать? Введите название товара и запустите быстрый анализ рынка.
         </p>
         <form onSubmit={handleQuickAnalyze} className="flex flex-col md:flex-row gap-3">
@@ -94,7 +105,7 @@ export function Home() {
       </div>
 
       {/* Быстрые действия */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
         <QuickCard
           icon={<TrendingUp className="w-6 h-6" />}
           color="indigo"
@@ -121,11 +132,11 @@ export function Home() {
       {/* Мои товары (последние) */}
       {products.length > 0 && (
         <div
-          className="rounded-2xl p-6 bg-white"
+          className="rounded-2xl p-4 md:p-6 bg-white"
           style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
         >
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-slate-800">Ваши сохранённые товары</h3>
+          <div className="flex items-center justify-between mb-3 md:mb-4 gap-2">
+            <h3 className="font-semibold text-slate-800 text-sm md:text-base">Ваши сохранённые товары</h3>
             <button
               onClick={() => navigate("/dashboard/products")}
               className="text-xs text-indigo-600 font-medium hover:text-indigo-700 flex items-center gap-1"
@@ -134,7 +145,7 @@ export function Home() {
               <ArrowRight className="w-3 h-3" />
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {products.map((p) => (
               <button
                 key={p.id}
@@ -142,7 +153,7 @@ export function Home() {
                   sessionStorage.setItem("prefilled_product", JSON.stringify(p));
                   navigate("/dashboard/prediction");
                 }}
-                className="text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition-colors"
+                className="text-left p-3 md:p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition-colors tap-target"
               >
                 <Package className="w-5 h-5 text-indigo-500 mb-2" />
                 <div className="font-medium text-sm text-slate-800 line-clamp-2 mb-1">{p.name}</div>
@@ -156,9 +167,9 @@ export function Home() {
       )}
 
       {/* Совет дня + Статья дня */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
         <div
-          className="rounded-2xl p-6 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200"
+          className="rounded-2xl p-4 md:p-6 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200"
         >
           <div className="flex items-center gap-2 mb-3">
             <Lightbulb className="w-5 h-5 text-amber-600" />
@@ -176,7 +187,7 @@ export function Home() {
         </div>
 
         <div
-          className="rounded-2xl p-6 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200"
+          className="rounded-2xl p-4 md:p-6 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200"
         >
           <div className="flex items-center gap-2 mb-3">
             <BookOpen className="w-5 h-5 text-emerald-600" />
@@ -199,14 +210,14 @@ export function Home() {
 
       {/* Ссылка на новости */}
       <div
-        className="rounded-2xl p-5 bg-white flex items-center justify-between"
+        className="rounded-2xl p-4 md:p-5 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
         style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
       >
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center flex-shrink-0">
             <Bell className="w-5 h-5 text-indigo-600" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h3 className="font-semibold text-slate-800">Новости рынка</h3>
             <p className="text-xs text-slate-500">
               Что нового в мире маркетплейсов и e-commerce
@@ -215,7 +226,7 @@ export function Home() {
         </div>
         <button
           onClick={() => navigate("/dashboard/news")}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition-colors text-sm"
+          className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition-colors text-sm tap-target w-full sm:w-auto"
         >
           Открыть
           <ArrowRight className="w-3 h-3" />
@@ -247,14 +258,14 @@ function QuickCard({
   return (
     <button
       onClick={onClick}
-      className="text-left rounded-2xl p-5 bg-white hover:shadow-md transition-shadow group"
+      className="text-left rounded-2xl p-4 md:p-5 bg-white hover:shadow-md transition-shadow group tap-target"
       style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04)" }}
     >
-      <div className={`w-12 h-12 rounded-xl ${c.bg} ${c.text} flex items-center justify-center mb-3`}>
+      <div className={`w-11 h-11 md:w-12 md:h-12 rounded-xl ${c.bg} ${c.text} flex items-center justify-center mb-2 md:mb-3`}>
         {icon}
       </div>
-      <h3 className="font-semibold text-slate-800 mb-1">{title}</h3>
-      <p className="text-xs text-slate-500 leading-relaxed mb-3">{description}</p>
+      <h3 className="font-semibold text-slate-800 mb-1 text-sm md:text-base">{title}</h3>
+      <p className="text-xs text-slate-500 leading-relaxed mb-2 md:mb-3">{description}</p>
       <div className={`flex items-center gap-1 text-xs font-medium ${c.text} group-hover:gap-2 transition-all`}>
         Открыть
         <ArrowRight className="w-3 h-3" />

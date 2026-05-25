@@ -33,8 +33,6 @@ from .ml_model import MarketModel, train_market_model
 from .unit_economics import EconomicsBreakdown, compute_breakdown
 
 
-# ── Вспомогательные ─────────────────────────────────────────────────────────
-
 def _count_in_range(prices: list[float], lo: float, hi: float) -> int:
     return sum(1 for p in prices if lo <= p <= hi)
 
@@ -75,8 +73,6 @@ def _scenario_for_price(
 def _breakdown_to_out(bd: EconomicsBreakdown) -> EconomicsBreakdownOut:
     return EconomicsBreakdownOut(**bd.as_dict())
 
-
-# ── Главный алгоритм оптимизации ────────────────────────────────────────────
 
 def _optimize_price(
     economics: UnitEconomics,
@@ -144,8 +140,6 @@ def _optimize_price(
     return best_price
 
 
-# ── Построение текстового обоснования ───────────────────────────────────────
-
 def _build_reasoning(
     recommended: float,
     q1: float,
@@ -179,8 +173,6 @@ def _build_reasoning(
     )
     return " ".join(lines)
 
-
-# ── Публичная точка входа ───────────────────────────────────────────────────
 
 def recommend_price(
     economics: UnitEconomics,

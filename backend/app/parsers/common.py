@@ -9,8 +9,6 @@ from typing import Optional
 from playwright.async_api import Locator, Page, TimeoutError as PwTimeout
 
 
-# ── Константы ────────────────────────────────────────────────────────────────
-
 SCROLL_STEPS = 5
 SCROLL_PAUSE = 1.6
 DELAY_SHORT = (0.6, 1.5)
@@ -30,19 +28,14 @@ CHROME_UAS = [
 ]
 
 
-# ── Тайминг ──────────────────────────────────────────────────────────────────
-
 async def hdelay(r: tuple[float, float] = DELAY_SHORT) -> None:
     await asyncio.sleep(random.uniform(*r))
 
 
 async def htype(locator: Locator, text: str) -> None:
-    """Имитация ручного ввода — символ за символом с задержками."""
     for ch in text:
         await locator.type(ch, delay=random.uniform(*DELAY_TYPE) * 1000)
 
-
-# ── Парсинг чисел ────────────────────────────────────────────────────────────
 
 def extract_number(text: str) -> str:
     nums = re.findall(r"[\d\s]+[,.]?\d*", text.replace("\u00a0", " "))
@@ -55,7 +48,6 @@ def clean_price(raw: str) -> str:
 
 
 def to_float(raw: str) -> Optional[float]:
-    """Преобразует строку с числом (возможно с запятой) в float или None."""
     if not raw:
         return None
     cleaned = raw.replace(",", ".").replace("\u00a0", "").replace(" ", "")
@@ -72,10 +64,7 @@ def calc_discount_pct(price: Optional[float], old_price: Optional[float]) -> Opt
     return None
 
 
-# ── Действия на странице ─────────────────────────────────────────────────────
-
 async def safe_text(parent: Locator, *selectors: str) -> str:
-    """Пробует селекторы по порядку, возвращает первый непустой текст."""
     for sel in selectors:
         try:
             loc = parent.locator(sel).first
@@ -105,7 +94,6 @@ async def safe_attr(parent: Locator, attr: str, *selectors: str) -> str:
 
 
 async def wait_for_any(page: Page, selectors: list[str], timeout_ms: int) -> Optional[str]:
-    """Ждёт любой из селекторов — возвращает первый найденный или None."""
     deadline = asyncio.get_event_loop().time() + timeout_ms / 1000
     while asyncio.get_event_loop().time() < deadline:
         for sel in selectors:
@@ -120,11 +108,6 @@ async def wait_for_any(page: Page, selectors: list[str], timeout_ms: int) -> Opt
 
 
 async def scroll_down(page: Page, steps: int = SCROLL_STEPS, pause: float = SCROLL_PAUSE) -> None:
-    """Скроллит вниз небольшими шагами.
-
-    Если в момент evaluate страница делает переход (destroyed execution context)
-    — ждём и пробуем ещё раз, а не валимся целиком.
-    """
     for _ in range(steps):
         delta = random.randint(400, 800)
         try:
@@ -225,7 +208,6 @@ HTMLCanvasElement.prototype.toDataURL = function (...args) {
 };
 """
 
-# Ключевые слова антибот-страниц WB и Я.Маркета
 ANTIBOT_MARKERS = [
     "подозрительная активность",
     "что-то не так",
@@ -247,5 +229,4 @@ def looks_like_antibot(html: str) -> bool:
 
 
 def random_user_agent() -> str:
-    # Playwright + Chromium — возвращаем Chrome-UA (реалистичнее для headless Chromium)
     return random.choice(CHROME_UAS)

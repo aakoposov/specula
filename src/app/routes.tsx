@@ -12,6 +12,7 @@ import { Home } from "./pages/Home";
 import { Profile } from "./pages/Profile";
 import { MyProducts } from "./pages/MyProducts";
 import { KnowledgeBase } from "./pages/KnowledgeBase";
+import { Notifications } from "./pages/Notifications";
 
 export const router = createBrowserRouter([
   {
@@ -43,6 +44,7 @@ export const router = createBrowserRouter([
       { path: "products", Component: MyProducts },
       { path: "knowledge", Component: KnowledgeBase },
       { path: "news", Component: Alerts },
+      { path: "alerts", Component: Notifications },
       { path: "profile", Component: Profile },
       { path: "help", Component: HelpSupport },
       { path: "competitors", element: <Navigate to="/dashboard/prediction" replace /> },

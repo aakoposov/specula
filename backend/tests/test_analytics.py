@@ -1,15 +1,5 @@
 """
-Юнит-тесты на аналитический слой (app/services/analytics.py).
-
-Проверяем:
-  * _basic_stats: квантили на известном массиве совпадают с numpy;
-  * _segments: возвращает от 1 до 3 сегментов, сумма count == len(prices);
-  * пустой вход даёт BasicStats со всеми нулями и count == 0;
-  * competitiveness_index зажат в [1, 10];
-  * density_score_recommendation возвращает None при <3 товаров
-    и значение в [min, max] при осмысленных входах;
-  * build_competitors_response пробрасывает query/marketplace
-    и возвращает stats.count == количеству товаров с ненулевой ценой.
+Юнит-тесты на аналитический слой
 """
 from __future__ import annotations
 
@@ -46,7 +36,6 @@ class TestBasicStats:
         assert stats.max == 500.0
         assert stats.avg == pytest.approx(300.0)
         assert stats.median == pytest.approx(300.0)
-        # numpy percentile 25 / 75 на [100..500] = 200 / 400
         assert stats.q1 == pytest.approx(200.0)
         assert stats.q3 == pytest.approx(400.0)
 
@@ -136,10 +125,9 @@ class TestBuildCompetitorsResponse:
     def test_products_with_zero_price_excluded_from_stats(self):
         products = [
             _product(1000, pos=1),
-            _product(0, pos=2),       # некорректная цена
+            _product(0, pos=2),
             _product(1500, pos=3),
         ]
         resp = build_competitors_response("test", "wildberries", products)
-        # В списке products всё ещё 3, но в статистике учтены только 2
         assert len(resp.products) == 3
         assert resp.stats.count == 2
